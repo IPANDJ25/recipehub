@@ -1,1 +1,119 @@
-<p>home works!</p>
+
+<div class="home-page">
+
+  <app-navbar></app-navbar>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">WELCOME TO RECIPEHUB</span>
+
+      <h1>
+        Discover recipes.<br>
+        <span>Share your passion.</span>
+      </h1>
+
+      <p>
+        Explore delicious recipes, discover new flavors
+        and share your favorite dishes with the world.
+      </p>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="text"
+          placeholder="Search for recipes..."
+          [(ngModel)]="searchTerm"
+        />
+
+        <a href="#featured" class="search-button">
+          Explore
+        </a>
+      </div>
+
+      <div class="hero-note">
+        <span>✦</span>
+        Your next favorite recipe starts here.
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
+        alt="Fresh and delicious food"
+      />
+      <div class="image-label">
+        <span>✦</span>
+        Made with love
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  <section class="featured-section" id="featured">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EXPLORE & ENJOY</span>
+        <h2>Featured Recipes</h2>
+        <p>Discover something delicious for your next meal.</p>
+      </div>
+
+      <a href="/recipes" class="view-all">
+        View all recipes →
+      </a>
+    </div>
+
+    <div class="recipe-grid">
+      @for (recipe of filteredRecipes; track recipe.id) {
+        <article class="recipe-card">
+          <div class="recipe-image">
+            <img [src]="recipe.image" [alt]="recipe.name">
+            <span class="category-label">
+              {{ recipe.category }}
+            </span>
+          </div>
+
+          <div class="recipe-info">
+            <div class="recipe-rating">
+              ★ {{ recipe.rating }}
+            </div>
+
+            <h3>{{ recipe.name }}</h3>
+
+            <div class="recipe-meta">
+              <span>◷ {{ recipe.time }} min</span>
+              <span>Easy to make</span>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-message">
+          No recipes found. Try another search.
+        </p>
+      }
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <span class="eyebrow">MORE THAN JUST RECIPES</span>
+    <h2>Good food brings people together.</h2>
+    <p>
+      RecipeHub is a place where food lovers can discover,
+      create and share recipes. Find inspiration for every occasion.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="#home" class="logo">
+      <span class="logo-icon">R</span>
+      RecipeHub
+    </a>
+
+    <p>Made for people who love good food.</p>
+
+    <span>© 2026 RecipeHub. All rights reserved.</span>
+  </footer>
+
+</div>
