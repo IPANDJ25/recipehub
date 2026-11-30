@@ -1,0 +1,32 @@
+<div class="details-page">
+  <app-navbar></app-navbar>
+
+  @if (recipe) {
+    <main class="details-container">
+      <a routerLink="/recipes" class="back-link">← Back to recipes</a>
+
+      <div class="details-content">
+        <img [src]="recipe.image" [alt]="recipe.name">
+
+        <div class="details-info">
+          <span class="category-label">{{ recipe.category }}</span>
+
+          <h1>{{ recipe.name }}</h1>
+
+          <div class="recipe-meta">
+            <span>★ {{ recipe.rating }}</span>
+            <span>◷ {{ recipe.time }} min</span>
+          </div>
+
+          <p>{{ recipe.description }}</p>
+        </div>
+      </div>
+    </main>
+  } @else {
+    <main class="details-container">
+      <h1>Recipe not found</h1>
+      <p>The recipe you are looking for does not exist.</p>
+      <a routerLink="/recipes" class="back-link">← Back to recipes</a>
+    </main>
+  }
+</div>

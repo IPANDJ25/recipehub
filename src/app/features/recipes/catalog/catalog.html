@@ -1,4 +1,4 @@
-<div class = "catalog-page" >
+<div class ="catalog-page" >
 <app-navbar></app-navbar>
 
  <main class="catalog-container">
@@ -9,7 +9,7 @@
     </div>
     <div class="recipe-grid">
       @for (recipe of recipes; track recipe.id) {
-        <article class="recipe-card">
+        <article class="recipe-card" [routerLink]="['/recipes', recipe.id]">
           <div class="recipe-image">
             <img [src]="recipe.image" [alt]="recipe.name">
 
