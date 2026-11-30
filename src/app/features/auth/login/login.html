@@ -1,0 +1,42 @@
+<div class="auth-page">
+    <div class="auth-card">
+        <a routerLink="/" class="logo">RecipeHub</a>
+
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Log in to continue discovering delicious recipes.</p>
+
+        <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            @if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+            }
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" formControlName="email" placeholder="Enter your email">
+
+                @if (loginForm.controls['email'].touched && loginForm.controls['email'].invalid) {
+                <small class="error-message">Please enter a valid email.</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" formControlName="password" placeholder="Enter your password">
+
+                @if (loginForm.controls['password'].touched && loginForm.controls['password'].invalid) {
+                <small class="error-message">Password is required.</small>
+                }
+            </div>
+
+            @if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+            }
+
+            <button class="auth-button" type="submit">Log In</button>
+        </form>
+
+        <p class="auth-link">
+            Don't have an account?
+            <a routerLink="/register">Create account</a>
+        </p>
+    </div>
+</div>
