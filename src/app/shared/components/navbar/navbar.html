@@ -1,21 +1,27 @@
 <header class="navbar">
   <div class="navbar-container">
 
-    <a href="/" class="logo">
-  <span class="logo-icon">R</span>
-  <span class="logo-text">RecipeHub</span>
-</a>
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">R</span>
+      <span class="logo-text">RecipeHub</span>
+    </a>
 
-    <nav class='nav-links'>
-         <a href="/" class="active">Home</a>
-      <a href="/recipes">Recipes</a>
-      <a href="/about">About</a>
+    <nav class="nav-links">
+      <a routerLink="/">Home</a>
+      <a routerLink="/recipes">Recipes</a>
+      <a routerLink="/about">About</a>
     </nav>
 
-    <!-- Authentication -->
     <div class="auth-links">
-      <a href="/login" class="login-link">Log in</a>
-      <a href="/register" class="signup-button">Sign up</a>
+
+      @if (authService.user$ | async; as user) {
+        <span class="user-email">{{ user.email }}</span>
+        <button class="signup-button" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" class="login-link">Log in</a>
+        <a routerLink="/register" class="signup-button">Sign up</a>
+      }
+
     </div>
 
   </div>
