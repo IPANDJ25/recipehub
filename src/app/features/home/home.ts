@@ -2,6 +2,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import{Navbar} from '../../shared/components/navbar/navbar'
+import {RouterLink} from '@angular/router'
 
 interface FeaturedRecipe {
   id: number;
@@ -14,7 +15,7 @@ interface FeaturedRecipe {
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, Navbar],
+  imports: [FormsModule, Navbar, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
