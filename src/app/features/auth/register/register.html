@@ -1,0 +1,61 @@
+
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="logo">RecipeHub</a>
+
+    <h1>Create an account</h1>
+    <p class="subtitle">Join our community and share your recipes.</p>
+
+    <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        >
+
+        @if (registerForm.controls['email'].touched && registerForm.controls['email'].invalid) {
+          <small class="error-message">Please enter a valid email.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Create a password"
+        >
+
+        @if (registerForm.controls['password'].touched && registerForm.controls['password'].invalid) {
+          <small class="error-message">Password must be at least 6 characters.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+        >
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <button class="auth-button" type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-link">
+      Already have an account?
+      <a routerLink="/login">Log in</a>
+    </p>
+  </div>
+</div>
