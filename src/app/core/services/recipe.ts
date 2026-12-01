@@ -30,6 +30,7 @@ export interface PersonalRecipe {
   rating: number;
   description: string;
   userId: string;
+  isOfficial?: boolean;
 }
 
 @Injectable({

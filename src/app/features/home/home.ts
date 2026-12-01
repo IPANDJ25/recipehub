@@ -1,17 +1,8 @@
-
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import{Navbar} from '../../shared/components/navbar/navbar'
-import {RouterLink} from '@angular/router'
-
-interface FeaturedRecipe {
-  id: number;
-  name: string;
-  category: string;
-  image: string;
-  time: number;
-  rating: number;
-}
+import { Navbar } from '../../shared/components/navbar/navbar';
+import { RouterLink } from '@angular/router';
+import { RecipeService, PersonalRecipe } from '../../core/services/recipe';
 
 @Component({
   selector: 'app-home',
@@ -19,54 +10,43 @@ interface FeaturedRecipe {
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {
+export class Home implements OnInit {
   searchTerm = '';
+  featuredRecipes: PersonalRecipe[] = [];
+  loading = true;
+  errorMessage = '';
+  allRecipes: PersonalRecipe[] = [];
+  constructor(
+    private recipeService: RecipeService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
-  featuredRecipes: FeaturedRecipe[] = [
-    {
-      id: 1,
-      name: 'Mediterranean Salad',
-      category: 'Healthy',
-      image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600',
-      time: 20,
-      rating: 4.9,
-    },
-    {
-      id: 2,
-      name: 'Homemade Pizza',
-      category: 'Italian',
-      image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600',
-      time: 35,
-      rating: 4.8,
-    },
-    {
-      id: 3,
-      name: 'Fresh Buddha Bowl',
-      category: 'Healthy',
-      image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600',
-      time: 25,
-      rating: 4.9,
-    },
-    {
-      id: 4,
-      name: 'Berry Cheesecake',
-      category: 'Dessert',
-      image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600',
-      time: 50,
-      rating: 5.0,
-    },
-  ];
+  async ngOnInit(): Promise<void> {
+    try {
+      this.allRecipes = await this.recipeService.getAllPublicRecipes();
 
-  get filteredRecipes(): FeaturedRecipe[] {
-    const search = this.searchTerm.toLowerCase().trim();
-
-    if (!search) {
-      return this.featuredRecipes;
+      this.featuredRecipes = this.allRecipes
+        .filter(recipe => recipe.isOfficial === true)
+        .slice(0, 4);
+    } catch (error) {
+      console.error('Error loading featured recipes:', error);
+      this.errorMessage = 'Unable to load featured recipes.';
+    } finally {
+      this.loading = false;
+      this.cdr.detectChanges();
     }
-
-    return this.featuredRecipes.filter((recipe) =>
-      recipe.name.toLowerCase().includes(search) ||
-      recipe.category.toLowerCase().includes(search)
-    );
   }
+
+  get filteredRecipes(): PersonalRecipe[] {
+  const search = this.searchTerm.toLowerCase().trim();
+
+  if (!search) {
+    return this.featuredRecipes;
+  }
+
+  return this.allRecipes.filter(recipe =>
+    recipe.name.toLowerCase().includes(search) ||
+    recipe.category.toLowerCase().includes(search)
+  );
+}
 }
