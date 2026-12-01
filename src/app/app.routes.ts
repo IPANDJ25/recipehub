@@ -4,6 +4,9 @@ import { Catalog } from './features/recipes/catalog/catalog';
 import { Details } from './features/recipes/details/details';
 import { Register } from './features/auth/register/register';
 import { Login } from './features/auth/login/login';
+import { Dashboard } from './features/dashboard/dashboard';
+import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 export const routes: Routes = [
     {
         path: '',
@@ -13,6 +16,11 @@ export const routes: Routes = [
         path: 'recipes',
         component: Catalog
     },
+    {
+        path: 'dashboard',
+        component: Dashboard,
+        canActivate: [authGuard],
+    },
 
     {
         path: 'recipes/:id',
@@ -20,9 +28,14 @@ export const routes: Routes = [
     },
     {
         path: 'register',
-        component: Register
+        component: Register,
+         canActivate: [guestGuard]
     },
-    { path: 'login', component: Login },
+    {
+        path: 'login',
+        component: Login,
+         canActivate: [guestGuard]
+    },
     {
         path: '**',
         redirectTo: '',

@@ -9,17 +9,25 @@ import {
 
 import { BehaviorSubject } from 'rxjs';
 import { auth } from '../firebase';
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private userSubject = new BehaviorSubject<User | null>(auth.currentUser);
-
   user$ = this.userSubject.asObservable();
+
+  private authReadySubject = new BehaviorSubject<boolean>(false);
+  authReady$ = this.authReadySubject.asObservable();
+
+  get userSubjectValue() {
+    return this.userSubject.value;
+  }
 
   constructor() {
     onAuthStateChanged(auth, (user) => {
       this.userSubject.next(user);
+      this.authReadySubject.next(true);
     });
   }
 
