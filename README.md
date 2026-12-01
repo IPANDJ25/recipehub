@@ -1,59 +1,151 @@
-# Recipehub
+# RecipeHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+RecipeHub is an Angular Single Page Application for discovering, creating, and managing recipes. Users can browse public recipes, register or log in, and manage their own recipe collections.
 
-## Development server
+## Technologies Used
 
-To start a local development server, run:
+- Angular 21
+- TypeScript
+- Firebase Authentication
+- Cloud Firestore
+- RxJS
+- HTML and CSS
+
+## Installation and Setup
+
+### Requirements
+
+- Node.js
+- npm
+- Angular CLI
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Firebase configuration
+
+The application uses Firebase Authentication and Cloud Firestore.
+
+To run the project, configure your own Firebase project and add the Firebase configuration in:
+
+`src/app/core/firebase.ts`
+
+Enable Email/Password authentication and create a Cloud Firestore database.
+
+### Start the development server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser at:
 
-## Code scaffolding
+`http://localhost:4200/`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Functional Guide
 
-```bash
-ng generate component component-name
-```
+### 1. Home Page
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- View featured official recipes.
+- Search recipes by name or category.
+- Search across all public recipes, including user-created recipes.
+- Navigate to the recipe catalog and recipe details.
 
-```bash
-ng generate --help
-```
+### 2. Recipe Catalog
 
-## Building
+- Browse all publicly available recipes.
+- View recipe images, categories, ratings, and preparation times.
+- Select a recipe to open its details page.
 
-To build the project run:
+### 3. Recipe Details
+
+- View detailed information about a selected recipe.
+- Recipes are loaded dynamically from Cloud Firestore.
+- Display an appropriate message when a recipe cannot be found.
+
+### 4. User Registration
+
+- Create an account using an email address and password.
+- Form validation provides feedback for invalid input.
+- Successfully registered users can access their personal dashboard.
+
+### 5. User Login and Logout
+
+- Log in using registered credentials.
+- Firebase Authentication manages the authentication state.
+- The user session persists after refreshing the application.
+- Users can log out from the navigation bar.
+
+### 6. Dashboard
+
+- Access the personal area after logging in.
+- View recipes created by the currently authenticated user.
+- Create new recipes.
+- Edit existing personal recipes.
+- Delete personal recipes.
+
+### 7. Recipe Management (CRUD)
+
+Authenticated users can perform the following operations on their own recipes:
+
+- **Create:** Add a recipe with a name, category, image, preparation time, rating, and description.
+- **Read:** View personal recipes in the Dashboard and public recipes in the Catalog.
+- **Update:** Edit an existing personal recipe.
+- **Delete:** Remove a personal recipe.
+
+Firestore security rules restrict recipe modifications to their owners. Official recipes are publicly readable but cannot be modified or deleted by regular users.
+
+## Application Routes
+
+| Route | Description | Access |
+|---|---|---|
+| `/` | Home page | Public |
+| `/recipes` | Recipe catalog | Public |
+| `/recipes/:id` | Recipe details | Public |
+| `/login` | User login | Guests |
+| `/register` | User registration | Guests |
+| `/dashboard` | Personal dashboard | Authenticated users |
+| `/recipes/create` | Create a recipe | Authenticated users |
+| `/recipes/edit/:id` | Edit a recipe | Authenticated users |
+
+## Angular Concepts
+
+The project uses:
+
+- **Components** to organize the application into reusable UI sections.
+- **Services** to separate authentication and recipe management logic.
+- **Angular Router** for navigation and parameterized routes.
+- **Route Guards** to protect private pages.
+- **Reactive Forms** and validation for recipe creation and editing.
+- **Interfaces** to define recipe data structures.
+- **Lifecycle Hooks** such as `OnInit`.
+- **RxJS Observables** and operators to manage authentication state and asynchronous operations.
+- **AsyncPipe** to subscribe to observable data in templates.
+- **ChangeDetectorRef** to update the view after asynchronous data loading.
+
+## Data and Security
+
+RecipeHub uses Cloud Firestore to store recipe documents.
+
+- Public recipes can be viewed without authentication.
+- Authenticated users can create recipes.
+- Users can update and delete only their own recipes.
+- Firebase Authentication manages user accounts and sessions.
+- Firestore Security Rules enforce data access restrictions.
+
+## Building the Project
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The production build is generated in the `dist/` directory.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Running Tests
 
 ```bash
 ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
