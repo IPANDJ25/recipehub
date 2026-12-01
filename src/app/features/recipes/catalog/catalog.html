@@ -7,36 +7,37 @@
       <h1>Discover Recipes</h1>
       <p>Find inspiration for your next delicious meal.</p>
     </div>
-    <div class="recipe-grid">
-      @for (recipe of recipes; track recipe.id) {
-        <article class="recipe-card" [routerLink]="['/recipes', recipe.id]">
-          <div class="recipe-image">
-            <img [src]="recipe.image" [alt]="recipe.name">
+    
+<div class="recipe-grid">
+  @if (loading) {
+    <p class="empty-message">Loading recipes...</p>
+  } @else if (errorMessage) {
+    <p class="empty-message">{{ errorMessage }}</p>
+  } @else if (recipes.length > 0) {
+    @for (recipe of recipes; track recipe.id) {
+      <article class="recipe-card" [routerLink]="['/recipes', recipe.id]">
+        <div class="recipe-image">
+          <img [src]="recipe.image" [alt]="recipe.name">
+          <span class="category-label">{{ recipe.category }}</span>
+        </div>
 
-            <span class="category-label">
-              {{ recipe.category }}
-            </span>
+        <div class="recipe-info">
+          <div class="recipe-rating">★ {{ recipe.rating }}</div>
+          <h2>{{ recipe.name }}</h2>
+          <p>{{ recipe.description }}</p>
+
+          <div class="recipe-meta">
+            <span>◷ {{ recipe.time }} min</span>
+            <span>Easy to make</span>
           </div>
+        </div>
+      </article>
+    }
+  } @else {
+    <p class="empty-message">No recipes available yet.</p>
+  }
+</div>
 
-          <div class="recipe-info">
-            <div class="recipe-rating">
-              ★ {{ recipe.rating }}
-            </div>
-
-            <h2>{{ recipe.name }}</h2>
-
-            <p>{{ recipe.description }}</p>
-
-            <div class="recipe-meta">
-              <span>◷ {{ recipe.time }} min</span>
-              <span>Easy to make</span>
-            </div>
-          </div>
-        </article>
-      } @empty {
-        <p class="empty-message">No recipes available yet.</p>
-      }
-    </div>
   </main>
 </div>
 

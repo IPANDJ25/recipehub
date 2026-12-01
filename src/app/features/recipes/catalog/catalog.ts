@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component,OnInit,ChangeDetectorRef  } from '@angular/core';
 import { Navbar } from '../../../shared/components/navbar/navbar';
 import { RouterLink } from '@angular/router';
-import { RecipeService, Recipe } from '../../../core/services/recipe';
+import { RecipeService,PersonalRecipe  } from '../../../core/services/recipe';
 
 
 
@@ -11,10 +11,28 @@ import { RecipeService, Recipe } from '../../../core/services/recipe';
   templateUrl: './catalog.html',
   styleUrl: './catalog.css',
 })
-export class Catalog {
- recipes: Recipe[] = [];
 
-  constructor(private recipeService: RecipeService) {
-    this.recipes = this.recipeService.getAll();
+export class Catalog implements OnInit {
+  recipes: PersonalRecipe[] = [];
+  loading = true;
+  errorMessage = '';
+
+ constructor(
+  private recipeService: RecipeService,
+  private cdr: ChangeDetectorRef
+) {}
+
+async ngOnInit(): Promise<void> {
+  try {
+    this.recipes = await this.recipeService.getAllPublicRecipes();
+  } catch (error) {
+    console.error('Error loading recipes:', error);
+    this.errorMessage = 'Unable to load recipes. Please try again.';
+  } finally {
+    this.loading = false;
+    this.cdr.detectChanges();
   }
 }
+
+}
+

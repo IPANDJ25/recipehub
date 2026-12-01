@@ -1,6 +1,15 @@
 import { Injectable } from '@angular/core';
-import { collection, addDoc, getDocs, query, where, doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import {
+  collection,
+  addDoc,
+  getDocs,
+  getDoc,
+  query,
+  where,
+  doc,
+  updateDoc,
+  deleteDoc
+} from 'firebase/firestore'; import { db, } from '../firebase';
 import { AuthService } from './auth';
 
 export interface Recipe {
@@ -27,78 +36,103 @@ export interface PersonalRecipe {
   providedIn: 'root',
 })
 export class RecipeService {
-// Add a new recipe to the Firestore database
-  constructor(private authService: AuthService) {}
+  // Add a new recipe to the Firestore database
+  constructor(private authService: AuthService) { }
 
-async addRecipe(
-  recipe: Omit<PersonalRecipe, 'id' | 'userId'>
-): Promise<string> {
-  const user = this.authService.userSubjectValue;
+  async addRecipe(
+    recipe: Omit<PersonalRecipe, 'id' | 'userId'>
+  ): Promise<string> {
+    const user = this.authService.userSubjectValue;
 
-  if (!user) {
-    throw new Error('You must be logged in to add a recipe.');
+    if (!user) {
+      throw new Error('You must be logged in to add a recipe.');
+    }
+
+    const recipeData: PersonalRecipe = {
+      ...recipe,
+      userId: user.uid,
+    };
+
+    const docRef = await addDoc(collection(db, 'recipes'), recipeData);
+
+    return docRef.id;
   }
-
-  const recipeData: PersonalRecipe = {
-    ...recipe,
-    userId: user.uid,
-  };
-
-  const docRef = await addDoc(collection(db, 'recipes'), recipeData);
-
-  return docRef.id;
-}
-
-async getMyRecipes(): Promise<PersonalRecipe[]> {
-  const user = this.authService.userSubjectValue;
-
-  if (!user) {
-    throw new Error('You must be logged in to view your recipes.');
-  }
-
-  const recipesRef = collection(db, 'recipes');
-
-  const q = query(
-    recipesRef,
-    where('userId', '==', user.uid)
-  );
-
-  const snapshot = await getDocs(q);
-
-  return snapshot.docs.map((document) => ({
-    id: document.id,
-    ...document.data(),
-  })) as PersonalRecipe[];
-}
-async updateRecipe(
-  id: string,
-  recipe: Omit<PersonalRecipe, 'id' | 'userId'>
-): Promise<void> {
-  const user = this.authService.userSubjectValue;
-
-  if (!user) {
-    throw new Error('You must be logged in to update a recipe.');
-  }
-
+  async getPublicRecipeById(id: string): Promise<PersonalRecipe | undefined> {
   const recipeRef = doc(db, 'recipes', id);
+  const snapshot = await getDoc(recipeRef);
 
-  await updateDoc(recipeRef, {
-    ...recipe,
-    userId: user.uid,
-  });
-}
-
-async deleteRecipe(id: string): Promise<void> {
-  const user = this.authService.userSubjectValue;
-
-  if (!user) {
-    throw new Error('You must be logged in to delete a recipe.');
+  if (!snapshot.exists()) {
+    return undefined;
   }
 
-  const recipeRef = doc(db, 'recipes', id);
-
-  await deleteDoc(recipeRef);
+  return {
+    id: snapshot.id,
+    ...snapshot.data()
+  } as PersonalRecipe;
 }
+
+  async getMyRecipes(): Promise<PersonalRecipe[]> {
+    const user = this.authService.userSubjectValue;
+
+    if (!user) {
+      throw new Error('You must be logged in to view your recipes.');
+    }
+
+    const recipesRef = collection(db, 'recipes');
+
+    const q = query(
+      recipesRef,
+      where('userId', '==', user.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    return snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data(),
+    })) as PersonalRecipe[];
+  }
+
+  async getAllPublicRecipes(): Promise<PersonalRecipe[]> {
+    const recipesRef = collection(db, 'recipes');
+
+    const snapshot = await getDocs(recipesRef);
+
+    return snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data(),
+    })) as PersonalRecipe[];
+  }
+
+  async updateRecipe(
+    id: string,
+    recipe: Omit<PersonalRecipe, 'id' | 'userId'>
+  ): Promise<void> {
+    const user = this.authService.userSubjectValue;
+
+    if (!user) {
+      throw new Error('You must be logged in to update a recipe.');
+    }
+
+    const recipeRef = doc(db, 'recipes', id);
+
+    await updateDoc(recipeRef, {
+      ...recipe,
+      userId: user.uid,
+    });
+  }
+
+  async deleteRecipe(id: string): Promise<void> {
+    const user = this.authService.userSubjectValue;
+
+    if (!user) {
+      throw new Error('You must be logged in to delete a recipe.');
+    }
+
+    const recipeRef = doc(db, 'recipes', id);
+
+    await deleteDoc(recipeRef);
+  }
 
   private recipes: Recipe[] = [
     {
