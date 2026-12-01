@@ -1,0 +1,71 @@
+
+<app-navbar></app-navbar>
+
+<main class="create-page">
+  <div class="create-container">
+    <p class="eyebrow">SHARE YOUR FOOD</p>
+   <h1>{{ recipeId ? 'Edit Recipe' : 'Create New Recipe' }}</h1>
+    <p class="subtitle">Add your favorite dish to RecipeHub.</p>
+
+    <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="name">Recipe Name</label>
+        <input id="name" type="text" formControlName="name"
+          placeholder="e.g. Homemade Pizza">
+        @if (recipeForm.controls.name.touched && recipeForm.controls.name.invalid) {
+          <small>Recipe name is required.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input id="category" type="text" formControlName="category"
+          placeholder="e.g. Italian">
+        @if (recipeForm.controls.category.touched && recipeForm.controls.category.invalid) {
+          <small>Category is required.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="image">Image URL</label>
+        <input id="image" type="url" formControlName="image"
+          placeholder="https://example.com/image.jpg">
+        @if (recipeForm.controls.image.touched && recipeForm.controls.image.invalid) {
+          <small>Image URL is required.</small>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="time">Preparation Time (minutes)</label>
+          <input id="time" type="number" formControlName="time">
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating (1–5)</label>
+          <input id="rating" type="number" formControlName="rating">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description"
+          placeholder="Describe your recipe..."></textarea>
+        @if (recipeForm.controls.description.touched && recipeForm.controls.description.invalid) {
+          <small>Description must contain at least 10 characters.</small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+     <button type="submit" [disabled]="loading">
+  {{ loading ? 'Saving...' : (recipeId ? 'Update Recipe' : 'Create Recipe') }}
+</button>
+
+    </form>
+  </div>
+</main>
+

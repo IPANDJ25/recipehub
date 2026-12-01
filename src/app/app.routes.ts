@@ -7,6 +7,7 @@ import { Login } from './features/auth/login/login';
 import { Dashboard } from './features/dashboard/dashboard';
 import { authGuard } from './core/guards/auth-guard';
 import { guestGuard } from './core/guards/guest-guard';
+import { Create } from './features/recipes/create/create';
 export const routes: Routes = [
     {
         path: '',
@@ -21,6 +22,16 @@ export const routes: Routes = [
         component: Dashboard,
         canActivate: [authGuard],
     },
+    {
+        path: 'recipes/create',
+        component: Create,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'recipes/edit/:id',
+        component: Create,
+        canActivate: [authGuard]
+    },
 
     {
         path: 'recipes/:id',
@@ -29,12 +40,12 @@ export const routes: Routes = [
     {
         path: 'register',
         component: Register,
-         canActivate: [guestGuard]
+        canActivate: [guestGuard]
     },
     {
         path: 'login',
         component: Login,
-         canActivate: [guestGuard]
+        canActivate: [guestGuard]
     },
     {
         path: '**',

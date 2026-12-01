@@ -1,4 +1,7 @@
 import { Injectable } from '@angular/core';
+import { collection, addDoc, getDocs, query, where, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { db } from '../firebase';
+import { AuthService } from './auth';
 
 export interface Recipe {
   id: number;
@@ -9,11 +12,94 @@ export interface Recipe {
   rating: number;
   description: string;
 }
+export interface PersonalRecipe {
+  id?: string;
+  name: string;
+  category: string;
+  image: string;
+  time: number;
+  rating: number;
+  description: string;
+  userId: string;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class RecipeService {
+// Add a new recipe to the Firestore database
+  constructor(private authService: AuthService) {}
+
+async addRecipe(
+  recipe: Omit<PersonalRecipe, 'id' | 'userId'>
+): Promise<string> {
+  const user = this.authService.userSubjectValue;
+
+  if (!user) {
+    throw new Error('You must be logged in to add a recipe.');
+  }
+
+  const recipeData: PersonalRecipe = {
+    ...recipe,
+    userId: user.uid,
+  };
+
+  const docRef = await addDoc(collection(db, 'recipes'), recipeData);
+
+  return docRef.id;
+}
+
+async getMyRecipes(): Promise<PersonalRecipe[]> {
+  const user = this.authService.userSubjectValue;
+
+  if (!user) {
+    throw new Error('You must be logged in to view your recipes.');
+  }
+
+  const recipesRef = collection(db, 'recipes');
+
+  const q = query(
+    recipesRef,
+    where('userId', '==', user.uid)
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((document) => ({
+    id: document.id,
+    ...document.data(),
+  })) as PersonalRecipe[];
+}
+async updateRecipe(
+  id: string,
+  recipe: Omit<PersonalRecipe, 'id' | 'userId'>
+): Promise<void> {
+  const user = this.authService.userSubjectValue;
+
+  if (!user) {
+    throw new Error('You must be logged in to update a recipe.');
+  }
+
+  const recipeRef = doc(db, 'recipes', id);
+
+  await updateDoc(recipeRef, {
+    ...recipe,
+    userId: user.uid,
+  });
+}
+
+async deleteRecipe(id: string): Promise<void> {
+  const user = this.authService.userSubjectValue;
+
+  if (!user) {
+    throw new Error('You must be logged in to delete a recipe.');
+  }
+
+  const recipeRef = doc(db, 'recipes', id);
+
+  await deleteDoc(recipeRef);
+}
+
   private recipes: Recipe[] = [
     {
       id: 1,

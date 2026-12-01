@@ -1,48 +1,81 @@
 <app-navbar></app-navbar>
 
 <main class="dashboard">
-  <div class="dashboard-container">
+    <div class="dashboard-container">
 
-    <div class="dashboard-header">
-      <div>
-        <p class="eyebrow">MY ACCOUNT</p>
-        <h1>My Dashboard</h1>
-        <p class="subtitle">
-          Manage your recipes and share your favorite dishes.
-        </p>
-      </div>
+        <div class="dashboard-header">
+            <div>
+                <p class="eyebrow">MY ACCOUNT</p>
+                <h1>My Dashboard</h1>
+                <p class="subtitle">
+                    Manage your recipes and share your favorite dishes.
+                </p>
+            </div>
 
-      <button class="add-recipe-button">
-        + Add New Recipe
-      </button>
+            <button class="add-recipe-button" routerLink="/recipes/create">
+                + Add New Recipe
+            </button>
+        </div>
+
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <h3>{{ recipes.length }}</h3>
+                <p>My Recipes</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>0</h3>
+                <p>Favorites</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>0</h3>
+                <p>Total Views</p>
+            </div>
+        </section>
+
+        <section class="my-recipes">
+            <h2>My Recipes</h2>
+
+            @if (loading) {
+            <p>Loading your recipes...</p>
+            } @else if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+            } @else if (recipes.length === 0) {
+            <div class="empty-state">
+                <h3>No recipes yet</h3>
+                <p>Start sharing your favorite recipes with the community.</p>
+                <button class="add-recipe-button" routerLink="/recipes/create">
+                    Create Your First Recipe
+                </button>
+            </div>
+            } @else {
+            <div class="recipes-grid">
+                @for (recipe of recipes; track recipe.id) {
+                <article class="recipe-card">
+                    <img [src]="recipe.image" [alt]="recipe.name">
+
+                    <div class="recipe-info">
+                        <h3>{{ recipe.name }}</h3>
+                        <p>{{ recipe.category }}</p>
+                        <p>{{ recipe.description }}</p>
+                        <p>Time: {{ recipe.time }} minutes</p>
+
+                        <div class="recipe-actions">
+                            <button [routerLink]="['/recipes/edit', recipe.id]">
+                                Edit
+                            </button>
+
+                            <button (click)="deleteRecipe(recipe.id!)">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                }
+            </div>
+            }
+        </section>
+
     </div>
-
-    <section class="dashboard-stats">
-      <div class="stat-card">
-        <h3>0</h3>
-        <p>My Recipes</p>
-      </div>
-
-      <div class="stat-card">
-        <h3>0</h3>
-        <p>Favorites</p>
-      </div>
-
-      <div class="stat-card">
-        <h3>0</h3>
-        <p>Total Views</p>
-      </div>
-    </section>
-
-    <section class="my-recipes">
-      <h2>My Recipes</h2>
-
-      <div class="empty-state">
-        <h3>No recipes yet</h3>
-        <p>Start sharing your favorite recipes with the community.</p>
-        <button class="add-recipe-button">Create Your First Recipe</button>
-      </div>
-    </section>
-
-  </div>
 </main>
